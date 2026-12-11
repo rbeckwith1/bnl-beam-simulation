@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGS Bunch Compression</title>
+<meta name="description" content="Phase-space animations of the best AGS bunch-compression cases toward a 2 ns RMS target.">
+<style>
+  :root { --teal: #105C78; --ink: #1d2a30; --muted: #5b6b72; --bg: #ffffff; --card: #f3f7f9; --rule: #d5e0e5; }
+  @media (prefers-color-scheme: dark) {
+    :root { --teal: #6cb8d4; --ink: #e6eef1; --muted: #9fb0b7; --bg: #11181b; --card: #1a2327; --rule: #2c393e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { color: var(--teal); font-size: 1.7rem; line-height: 1.2; margin: 0 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 24px; }
+  section { background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+            padding: 14px 14px 16px; margin: 0 0 22px; }
+  h2 { font-size: 1.2rem; margin: 0 0 4px; }
+  .result { margin: 0 0 10px; color: var(--muted); }
+  .result b { color: var(--ink); }
+  video { width: 100%; height: auto; border-radius: 6px; background: #fff; display: block; }
+  footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 14px; }
+  a { color: var(--teal); }
+</style>
+</head>
+<body>
+<main>
+  <h1>AGS Bunch Compression Toward 2 ns</h1>
+  <p class="lede">Longitudinal phase-space simulations of the best cases from the poster:
+    10,000 macroparticles, 24 GeV, h = 6, 1.35 eV&middot;s. Left: the bunch in phase space
+    (colour = initial time position). Right: RMS bunch length and the RF program vs turn.
+    Each video pauses on the shortest bunch.</p>
+
+  <section>
+    <h2>Resonant bunching, J = 3/2 distribution</h2>
+    <p class="result">Modulation depth 0.925, 30 kV start, 3000-turn ramp. Minimum <b>1.81 ns RMS</b>
+      at turn 5430, below the 2 ns target.</p>
+    <video src="resonant_J1.5.mp4" poster="resonant_J1.5.jpg" controls muted playsinline loop preload="metadata"></video>
+  </section>
+
+  <section>
+    <h2>Unstable fixed-point bunching (uniform ellipse)</h2>
+    <p class="result">180&deg; phase jump in 5 turns, 550-turn capture delay, 320 kV.
+      Minimum <b>2.22 ns RMS</b> at turn 1745.</p>
+    <video src="ufp.mp4" poster="ufp.jpg" controls muted playsinline loop preload="metadata"></video>
+  </section>
+
+  <section>
+    <h2>Resonant bunching (uniform ellipse)</h2>
+    <p class="result">Same RF program as the J = 3/2 case. Minimum <b>2.29 ns RMS</b> at turn 5437.</p>
+    <video src="resonant.mp4" poster="resonant.jpg" controls muted playsinline loop preload="metadata"></video>
+  </section>
+
+  <footer>
+    Companion page to the USMCC poster by R. Beckwith. Simulation code:
+    <a href="https://github.com/rbeckwith1/bnl-beam-simulation">github.com/rbeckwith1/bnl-beam-simulation</a>.
+  </footer>
+</main>
+</body>
+</html>
